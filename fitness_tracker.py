@@ -3,9 +3,9 @@ class Workout:
    def __init__(self, name, minutes, calories):
     if not name.strip() or minutes <= 0 or calories < 0:
      raise ValueError("Enter a name, minutes > 0 and calories >= 0")
-   self.name = name.strip().title()
-   self.minutes = int(minutes)
-   self.calories = int(calories)
+    self.name = name.strip().title()
+    self.minutes = int(minutes)
+    self.calories = int(calories)
 
    def to_dict(self):
     return {"Workout": self.name, "Minutes": self.minutes, "Calories": self.calories}
