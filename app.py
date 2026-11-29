@@ -31,8 +31,8 @@ tracker = FitnessTracker()
 tracker.load(FILE)
 st.title("🏃🏻‍♀️ FitTrack")
 
-st.markdown("### Your Personal Fitness Tracker")
-st.caption("Track your workouts, monitor your progress," "and stay consistent with your fitness goals.")
+st.markdown("#### Your Personal Fitness Tracker")
+st.caption("Track your workouts, monitor your progress," " and stay consistent with your fitness goals.")
 st.divider()
 
 with st.form("add_form", clear_on_submit=True):
@@ -47,10 +47,17 @@ with st.form("add_form", clear_on_submit=True):
         except ValueError as e:
          st.error(str(e))
 s = tracker.summary()
+
+st.header("📊 Your Activity Summary")
+
 c1, c2, c3 = st.columns(3)
-c1.metric("Workouts", s["count"])
-c2.metric("Total minutes", s["minutes"])
-c3.metric("Total calories", s["calories"])
+with c1:
+     st.metric("Total Workouts", s["count"], delta=f"{s['count']} workouts")
+with c2:
+     st.metric("Exercise Minutes", s["minutes"], delta=f"{s['minutes']} minutes")
+with c3:
+     st.metric("Calories Burned", s["calories"], delta=f"{s['calories']} calories")
+st.divider()
 
 if tracker.workouts:
  st.dataframe([w.to_dict() for w in tracker.workouts], use_container_width=True)
