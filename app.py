@@ -21,16 +21,6 @@ rgba(0,0,0,0.08);
     }
 
 
-#/* Center values inside the workout table */
-#[data-testid="stDataFrame"] th,
-#[data-testid="stDataFrame"] td {
- #   text-align: center !important;
-#}
-#/*Consistent dashboard section heading*/
-#.stMarkdown h3 {
- #   font-size: 28px;
-  #  font-weight: 600;
-   # }
 
     </style>
     """, unsafe_allow_html=True
@@ -88,11 +78,13 @@ if tracker.workouts:
         hide_index=True,
         column_config=
         {
-            "workout": st.column_config.TextColumn(
+            "Workout": st.column_config.TextColumn
+            (
+                  
                 "Workout",
                 alignment="center"
             ),
-            "minutes": st.column_config.NumberColumn
+            "Minutes": st.column_config.NumberColumn
             (
                 "Minutes",
                 format="%d min",
