@@ -35,7 +35,7 @@ st.markdown("#### Your Personal Fitness Tracker")
 st.caption("Track your workouts, monitor your progress," " and stay consistent with your fitness goals.")
 st.divider()
 
-st.header("➕ Add a New Workout")    
+st.header("➕ Add a Workout")    
 with st.form("add_form", clear_on_submit=True):
    name = st.text_input("Workout name")
    minutes = st.number_input("Minutes", min_value=1, value=30)
@@ -67,4 +67,7 @@ with c3:
 st.divider()
 
 if tracker.workouts:
- st.dataframe([w.to_dict() for w in tracker.workouts], use_container_width=True)
+   left_space, table_column, right_space = st.columns([1, 3, 1])
+   with table_column:
+         st.subheader("📋 Workout History")
+         st.dataframe([w.to_dict() for w in tracker.workouts], use_container_width=True, hide_index=True)
