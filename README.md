@@ -17,5 +17,3 @@ pip install -r requirements.txt
 streamlit run app.py
 ## Tech Stack
 Python, Streamlit, JSON
-## Live Demo
-Add your Streamlit link here.

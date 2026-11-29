@@ -1,10 +1,40 @@
 import streamlit as st
 from fitness_tracker import Workout, FitnessTracker
 
+st.set_page_config(page_title="FitTrack | Personal Fitness Tracker", page_icon="🏃🏻‍♀️", layout="wide")
+
+st.markdown("""
+   <style>
+   .stApp {
+       background-color: #f5f3ff;
+}
+h1 {
+     color: #6f42c1;
+}
+
+.stMetric {
+    background-color: white;
+    padding:20px;
+    border-radius: 15px;
+    box-shadow: 0 3px 10px 
+rgba(0,0,0,0.08);
+    }
+    </style>
+    """, unsafe_allow_html=True
+       
+       )
+
+
+
 FILE = "data/workouts.json"
 tracker = FitnessTracker()
 tracker.load(FILE)
-st.title("Personal Fitness Tracker")
+st.title("🏃🏻‍♀️ FitTrack")
+
+st.markdown("### Your Personal Fitness Tracker")
+st.caption("Track your workouts, monitor your progress," "and stay consistent with your fitness goals.")
+st.divider()
+
 with st.form("add_form", clear_on_submit=True):
      name = st.text_input("Workout name")
      minutes = st.number_input("Minutes", min_value=1, value=30)
