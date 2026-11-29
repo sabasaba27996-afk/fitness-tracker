@@ -19,6 +19,14 @@ h1 {
     box-shadow: 0 3px 10px 
 rgba(0,0,0,0.08);
     }
+
+
+/* Center values inside the workout table */
+[data-testid="stDataFrame"] th,
+[data-testid="stDataFrame"] td {
+    text-align: center !important;
+}
+
     </style>
     """, unsafe_allow_html=True
        
@@ -67,7 +75,25 @@ with c3:
 st.divider()
 
 if tracker.workouts:
-   left_space, table_column, right_space = st.columns([1, 3, 1])
-   with table_column:
-         st.subheader("📋 Workout History")
-         st.dataframe([w.to_dict() for w in tracker.workouts], use_container_width=True, hide_index=True)
+
+    st.subheader("📋 Workout History")
+
+    st.dataframe(
+        [w.to_dict() for w in tracker.workouts],
+        use_container_width=True,
+        hide_index=True,
+        column_config={
+            "Workout": st.column_config.TextColumn(
+                "Workout",
+                width="large"
+            ),
+            "Minutes": st.column_config.NumberColumn(
+                "Minutes",
+                format="%d min"
+            ),
+            "Calories": st.column_config.NumberColumn(
+                "Calories",
+                format="%d cal"
+            )
+        }
+    )
