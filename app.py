@@ -21,11 +21,16 @@ rgba(0,0,0,0.08);
     }
 
 
-/* Center values inside the workout table */
-[data-testid="stDataFrame"] th,
-[data-testid="stDataFrame"] td {
-    text-align: center !important;
-}
+#/* Center values inside the workout table */
+#[data-testid="stDataFrame"] th,
+#[data-testid="stDataFrame"] td {
+ #   text-align: center !important;
+#}
+#/*Consistent dashboard section heading*/
+#.stMarkdown h3 {
+ #   font-size: 28px;
+  #  font-weight: 600;
+   # }
 
     </style>
     """, unsafe_allow_html=True
@@ -76,24 +81,28 @@ st.divider()
 
 if tracker.workouts:
 
-    st.subheader("📋 Workout History")
-
+    st.header("📋 Workout History")
     st.dataframe(
         [w.to_dict() for w in tracker.workouts],
         use_container_width=True,
         hide_index=True,
-        column_config={
-            "Workout": st.column_config.TextColumn(
+        column_config=
+        {
+            "workout": st.column_config.TextColumn(
                 "Workout",
-                width="large"
+                alignment="center"
             ),
-            "Minutes": st.column_config.NumberColumn(
+            "minutes": st.column_config.NumberColumn
+            (
                 "Minutes",
-                format="%d min"
+                format="%d min",
+                alignment="center"
             ),
-            "Calories": st.column_config.NumberColumn(
+            "Calories": st.column_config.NumberColumn
+            (
                 "Calories",
-                format="%d cal"
+                format="%d cal",
+                alignment="center"
             )
         }
     )
