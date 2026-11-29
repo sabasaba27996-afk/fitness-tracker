@@ -40,6 +40,11 @@ st.markdown("""
         border: 1px solid #E9D5FF;
         box-shadow: 0 3px 12px rgba(106, 13, 173, 0.08);
     }
+    st.markdown(
+    '<h1 style="color:#6A0DAD !important; font-size:46px; '
+    'font-weight:800; margin-bottom:0;">🏃 FitTrack</h1>',
+    unsafe_allow_html=True
+)
 
     </style>
 """, unsafe_allow_html=True)
