@@ -35,6 +35,7 @@ st.markdown("#### Your Personal Fitness Tracker")
 st.caption("Track your workouts, monitor your progress," " and stay consistent with your fitness goals.")
 st.divider()
 
+st.header("➕ Add a New Workout")    
 with st.form("add_form", clear_on_submit=True):
    name = st.text_input("Workout name")
    minutes = st.number_input("Minutes", min_value=1, value=30)
