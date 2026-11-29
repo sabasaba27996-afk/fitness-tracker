@@ -35,28 +35,23 @@ st.markdown("#### Your Personal Fitness Tracker")
 st.caption("Track your workouts, monitor your progress," " and stay consistent with your fitness goals.")
 st.divider()
 
-left_space, form_column, right_space = st.columns([1, 2, 1])
-with form_column:
-        st.subheader("➕ Add a Workout")
-
-        with st.form("add_form", clear_on_submit=True):
-            name = st.text_input("Workout name")
-            minutes = st.number_input("Minutes", min_value=1, value=30)
-            calories = st.number_input("Calories burned", min_value=0, value=200)
-            submitted = st.form_submit_button("Add Workout", use_container_width=True)
-            if submitted:
-                    try:
+with st.form("add_form", clear_on_submit=True):
+   name = st.text_input("Workout name")
+   minutes = st.number_input("Minutes", min_value=1, value=30)
+   calories = st.number_input("Calories burned", min_value=0, value=200)
+   if st.form_submit_button("Add workout"):
+         try:
                         tracker.add_workout(Workout(name, minutes, calories))
                         tracker.save(FILE)
                         st.success("Workout added!")
-                    except ValueError as e:
+         except ValueError as e:
                         st.error(str(e))
-        try:
+         try:
             tracker.add_workout(Workout(name, minutes, calories))
             tracker.save(FILE)
             st.success("Workout added!")
-        except ValueError as e:
-         st.error(str(e))
+         except ValueError as e:
+          st.error(str(e))
 s = tracker.summary()
 
 st.header("📊 Your Activity Summary")
