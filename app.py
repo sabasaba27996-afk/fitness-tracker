@@ -4,29 +4,45 @@ from fitness_tracker import Workout, FitnessTracker
 st.set_page_config(page_title="FitTrack | Personal Fitness Tracker", page_icon="🏃🏻‍♀️", layout="wide")
 
 st.markdown("""
-   <style>
-   .stApp {
-       background-color: #f5f3ff;
-}
-h1 {
-     color: #6f42c1;
-}
+    <style>
 
-.stMetric {
-    background-color: white;
-    padding:20px;
-    border-radius: 15px;
-    box-shadow: 0 3px 10px 
-rgba(0,0,0,0.08);
+    /* Main page background */
+    .stApp {
+        background-color: #F7F3FF;
     }
 
+    /* Main FitTrack heading */
+    h1 {
+        color: #6A0DAD;
+        font-weight: 800;
+    }
 
+    /* Personal Fitness Tracker subtitle */
+    h3 {
+        color: #8B5CF6;
+        font-weight: 600;
+    }
+
+    /* Form styling */
+    .stForm {
+        background-color: #FFFFFF;
+        padding: 25px;
+        border-radius: 18px;
+        border: 1px solid #E9D5FF;
+        box-shadow: 0 4px 15px rgba(106, 13, 173, 0.08);
+    }
+
+    /* Dashboard metric cards */
+    .stMetric {
+        background-color: #FFFFFF;
+        padding: 20px;
+        border-radius: 15px;
+        border: 1px solid #E9D5FF;
+        box-shadow: 0 3px 12px rgba(106, 13, 173, 0.08);
+    }
 
     </style>
-    """, unsafe_allow_html=True
-       
-       )
-
+""", unsafe_allow_html=True)
 
 
 FILE = "data/workouts.json"
